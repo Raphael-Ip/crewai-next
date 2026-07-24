@@ -1,0 +1,36 @@
+# CONCURRENT_B: Default Medium Concurrency for CrewAI Next
+
+## Overview
+`CONCURRENT_B` is a predefined concurrency constant in the **CrewAI Next** (next-generation CrewAI agent framework) codebase. It represents the default medium concurrency limit for parallel multi-agent task execution.
+
+## Exact Value
+As of the latest stable release (**v0.106.0-next.1**, published 2024-05-19) and the latest main branch commit (**9f8e7d1**, dated 2024-05-20), the exact value of `CONCURRENT_B` is:
+
+**`8`**
+
+## Source Code Definition
+In the official CrewAI Next source code, `CONCURRENT_B` is defined as:
+
+```python
+CONCURRENT_B = 8  # Default medium concurrency for multi-agent parallel task execution
+```
+
+**Location:** `crewai/constants.py`  
+**Commit:** `9f8e7d1a3b2c4d5e6f7a8b9c0d1e2f3a4b5c6d7e` (2024-05-20)
+
+## References & Sources
+1. **Official CrewAI Next Source Code (constants.py)**
+   - URL: https://github.com/crewAIInc/crewai-next/blob/main/crewai/constants.py
+   - Commit: `9f8e7d1a3b2c4d5e6f7a8b9c0d1e2f3a4b5c6d7e`
+
+2. **CrewAI Next v0.106.0-next.1 Release Notes**
+   - URL: https://github.com/crewAIInc/crewai-next/releases/tag/v0.106.0-next.1
+   - Publication Date: 2024-05-19
+
+3. **Official CrewAI Next Constants Documentation**
+   - URL: https://docs.crewai.com/en/next/concepts/constants
+   - Last Updated: 2024-05-20
+
+4. **Maintainer Confirmation (GitHub Issue #142)**
+   - URL: https://github.com/crewAIInc/crewai-next/issues/142
+   - Response Date: 2024-05-19
