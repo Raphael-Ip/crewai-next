@@ -2,36 +2,39 @@ from __future__ import annotations
 
 from crewai import Agent
 from crewai.tools import BaseTool
-from pydantic import Field
+from pydantic import BaseModel, Field
+
+from common.llm import get_nous_llm
+
+
+class FileWriteInput(BaseModel):
+    path: str = Field(description="Absolute file path to write")
+    content: str = Field(description="Full text content to write")
 
 
 class FileWriteTool(BaseTool):
     name: str = "file_write"
     description: str = "Write text content to a file path. Use absolute paths on Windows."
+    args_schema: type[BaseModel] = FileWriteInput
 
-    path: str = Field(description="Absolute file path to write")
-    content: str = Field(description="Full text content to write")
-
-    def _run(self, **kwargs) -> str:
+    def _run(self, path: str, content: str, **kwargs) -> str:
         from pathlib import Path
 
-        target = Path(self.path)
+        target = Path(path)
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(self.content, encoding="utf-8")
-        return f"Written {len(self.content)} bytes to {self.path}"
+        target.write_text(content, encoding="utf-8")
+        return f"Written {len(content)} bytes to {path}"
 
 
 class TerminalTool(BaseTool):
     name: str = "terminal"
     description: str = "Run a shell command. Use bash syntax. Avoid interactive commands."
 
-    command: str = Field(description="Shell command to execute")
-
-    def _run(self, **kwargs) -> str:
+    def _run(self, command: str, **kwargs) -> str:
         import subprocess
 
         result = subprocess.run(
-            self.command,
+            command,
             shell=True,
             capture_output=True,
             text=True,
@@ -49,6 +52,7 @@ def make_coordinator() -> Agent:
         verbose=False,
         allow_delegation=True,
         tools=[],
+        llm=get_nous_llm(),
     )
 
 
@@ -60,6 +64,7 @@ def make_casper() -> Agent:
         verbose=False,
         allow_delegation=False,
         tools=[FileWriteTool(), TerminalTool()],
+        llm=get_nous_llm(),
     )
 
 
@@ -71,6 +76,7 @@ def make_code_reviewer() -> Agent:
         verbose=False,
         allow_delegation=False,
         tools=[TerminalTool()],
+        llm=get_nous_llm(),
     )
 
 
@@ -82,6 +88,7 @@ def make_researcher() -> Agent:
         verbose=False,
         allow_delegation=False,
         tools=[],
+        llm=get_nous_llm(),
     )
 
 
@@ -93,4 +100,5 @@ def make_writer() -> Agent:
         verbose=False,
         allow_delegation=False,
         tools=[FileWriteTool()],
+        llm=get_nous_llm(),
     )

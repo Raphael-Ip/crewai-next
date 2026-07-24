@@ -8,7 +8,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 sys.path.append(str(BASE_DIR / "src"))
 
 from crewai import Crew, Process
-from agents.core import make_code_reviewer, make_coder, make_coordinator, make_researcher, make_writer
+from src.agents.core import make_code_reviewer, make_casper, make_coordinator, make_researcher, make_writer
 from crews.pipelines import coding_crew, research_crew
 from dotenv import load_dotenv
 
