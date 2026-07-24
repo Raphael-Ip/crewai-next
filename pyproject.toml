@@ -1,0 +1,38 @@
+[project]
+name = "crewai-next"
+version = "0.1.0"
+description = "CrewAI-based full autonomy replacement for Agent-Teams"
+requires-python = ">=3.11"
+
+dependencies = [
+    "crewai[tools]>=0.100.0",
+    "crewai-tools>=0.13.0",
+    "langchain-openai>=0.2.0",
+    "pydantic>=2.0.0",
+    "python-dotenv>=1.0.0",
+    "litellm>=1.50.0",
+    "aiohttp>=3.11.0",
+    "sqlalchemy>=2.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.6.0",
+    "mypy>=1.11.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.mypy]
+strict = true
+python_version = "3.11"
